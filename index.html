@@ -1342,12 +1342,165 @@
 
         // Initial Gallery Render
         renderGallery();
-    </script>
-      <!-- ...rest of your Samatat Open Scout Group HTML... -->
+        <style>
+  #samatat-chat-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 9999;
+    background: #1B4332;
+    color: #F4F1DE;
+    border: 2px solid #E9C46A;
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+  }
+  #samatat-chat-box {
+    display: none;
+    position: fixed;
+    bottom: 84px;
+    right: 24px;
+    width: 340px;
+    max-width: calc(100vw - 32px);
+    height: 440px;
+    background: #F4F1DE;
+    border: 2px solid #1B4332;
+    border-radius: 16px;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 9999;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  #samatat-chat-header {
+    background: #1B4332;
+    color: #F4F1DE;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+  }
+  #samatat-chat-messages {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 14px;
+  }
+  .samatat-msg {
+    padding: 8px 12px;
+    border-radius: 12px;
+    max-width: 85%;
+    line-height: 1.4;
+    white-space: pre-wrap;
+  }
+  .samatat-msg.user {
+    align-self: flex-end;
+    background: #1B4332;
+    color: #F4F1DE;
+  }
+  .samatat-msg.bot {
+    align-self: flex-start;
+    background: #FFFFFF;
+    color: #1B4332;
+    border: 1px solid #E9C46A;
+  }
+  #samatat-chat-form {
+    display: flex;
+    border-top: 1px solid #E9C46A;
+    background: #FFFFFF;
+  }
+  #samatat-chat-input {
+    flex: 1;
+    border: none;
+    padding: 12px;
+    outline: none;
+    font-size: 14px;
+  }
+  #samatat-chat-send {
+    background: #E76F51;
+    color: #FFFFFF;
+    border: none;
+    padding: 0 16px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
 
-  <script>
-    const API_ENDPOINT = "https://samatat-ai-api.vercel.app/api/chat";
-    // Your Samatat AI Assistant widget code goes here
-  </script>
+<button id="samatat-chat-btn">Ask Samatat AI</button>
+
+<div id="samatat-chat-box">
+  <div id="samatat-chat-header">
+    <span>Samatat AI Assistant</span>
+    <span id="samatat-chat-close" style="cursor:pointer;">✕</span>
+  </div>
+  <div id="samatat-chat-messages">
+    <div class="samatat-msg bot">Hi! Ask me anything about Samatat Open Scout Group.</div>
+  </div>
+  <form id="samatat-chat-form">
+    <input id="samatat-chat-input" type="text" placeholder="Type your question..." required />
+    <button id="samatat-chat-send" type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+  const API_ENDPOINT = "https://samatat-ai-api.vercel.app/api/chat";
+  const btn = document.getElementById("samatat-chat-btn");
+  const box = document.getElementById("samatat-chat-box");
+  const closeBtn = document.getElementById("samatat-chat-close");
+  const form = document.getElementById("samatat-chat-form");
+  const input = document.getElementById("samatat-chat-input");
+  const messages = document.getElementById("samatat-chat-messages");
+
+  const history = [];
+
+  btn.addEventListener("click", () => {
+    box.style.display = box.style.display === "flex" ? "none" : "flex";
+  });
+  closeBtn.addEventListener("click", () => {
+    box.style.display = "none";
+  });
+
+  function addMessage(text, role) {
+    const div = document.createElement("div");
+    div.className = `samatat-msg ${role}`;
+    div.textContent = text;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+
+    addMessage(text, "user");
+    input.value = "";
+    history.push({ role: "user", content: text });
+
+    const typing = addMessage("Thinking...", "bot");
+
+    try {
+      const res = await fetch(API_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history })
+      });
+      const data = await res.json();
+      const reply = data.reply || data.message || data.error || "Sorry, I couldn't get a response right now.";
+      typing.textContent = reply;
+      history.push({ role: "assistant", content: reply });
+    } catch (err) {
+      typing.textContent = "Connection error. Please try again in a moment.";
+    }
+  });
+</script>
 </body>
 </html>
+    
