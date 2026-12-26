@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samatat Open Scout Group — সমতট মুক্ত স্কাউট গ্রুপ | @samatat_osg</title>
+    <meta name="description" content="Samatat Open Scout Group (@samatat_osg) — Shaped by Legacy, Defined by Skill. Building confident, kind, and prepared youth together.">
+
+    <!-- Open Graph / WhatsApp & Social Previews -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Samatat Open Scout Group">
+    <meta property="og:title" content="Samatat Open Scout Group — সমতট মুক্ত স্কাউট গ্রুপ">
+    <meta property="og:description" content="সেবা, নেতৃত্ব ও অ্যাডভেঞ্চারের মাধ্যমে তরুণদের গড়ে তোলা — Building confident, kind, and prepared youth together.">
+    <meta property="og:image" content="https://rafii71749.github.io/Samatat/samatats48.JPEG">
+    <meta property="og:url" content="https://rafii71749.github.io/Samatat/">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Samatat Open Scout Group — সমতট মুক্ত স্কাউট গ্রুপ">
+    <meta name="twitter:description" content="সেবা, নেতৃত্ব ও অ্যাডভেঞ্চারের মাধ্যমে তরুণদের গড়ে তোলা — Building confident, kind, and prepared youth together.">
+    <meta name="twitter:image" content="https://rafii71749.github.io/Samatat/samatats48.JPEG">
+
+    <!-- Google Fonts: Fredoka (display headings), Hind Siliguri (Bengali), Inter (body UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            DEFAULT: '#115E49',
+                            dark: '#0D4B3A',
+                            light: '#1B775E',
+                        },
+                        cream: {
+                            DEFAULT: '#FFFDF5',
+                            warm: '#FBF7E9',
+                        },
+                        mustard: {
+                            DEFAULT: '#F4C430',
+                            dark: '#DDA916',
+                        },
+                        coral: {
+                            DEFAULT: '#E85D4A',
+                            dark: '#D44835',
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Fredoka', 'Hind Siliguri', 'sans-serif'],
+                        sans: ['Inter', 'Hind Siliguri', 'sans-serif'],
+                        bn: ['Hind Siliguri', 'Inter', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Exact Hero Translucent Forest-Green Vertical Gradient Overlay */
+        .hero-bg {
+            position: relative;
+            background-color: #115E49;
+            overflow: hidden;
+        }
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: url('samatats48.JPEG') center/cover no-repeat;
+            opacity: 0.22;
+            filter: saturate(0.8);
+            pointer-events: none;
+        }
+        .hero-bg::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                180deg,
+                rgba(17, 94, 73, 0.90) 0%,
+                rgba(22, 108, 82, 0.78) 45%,
+                rgba(17, 94, 73, 0.88) 85%,
+                rgba(13, 75, 58, 0.96) 100%
+            );
+            pointer-events: none;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Subtle scroll-triggered reveals */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Active navigation link indicator */
+        .nav-link {
+            position: relative;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            border-radius: 9999px;
+            background-color: #F4C430;
+            transition: width 0.25s ease;
+        }
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        /* Smooth image hover zoom */
+        .card-img-zoom {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .group:hover .card-img-zoom {
+            transform: scale(1.04);
+        }
+
+        /* Accessibility focus ring */
+        a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+            outline: 3px solid #F4C430;
+            outline-offset: 2px;
+        }
+
+        /* Samatat AI Assistant floating widget */
+        #samatat-chat-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 90;
+            width: 56px;
+            height: 56px;
+            border-radius: 9999px;
+            background: #115E49;
+            color: #FFFDF5;
+            border: 2px solid #F4C430;
+            box-shadow: 0 12px 28px rgba(13, 75, 58, 0.38);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        #samatat-chat-btn:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 16px 32px rgba(13, 75, 58, 0.45);
+        }
+        #samatat-chat-panel {
+            position: fixed;
+            bottom: 88px;
+            right: 20px;
+            z-index: 95;
+            width: min(375px, calc(100vw - 24px));
+            height: min(540px, calc(100dvh - 116px));
+            background: #FFFDF5;
+            border: 2px solid rgba(17, 94, 73, 0.22);
+            border-radius: 22px;
+            box-shadow: 0 22px 54px rgba(13, 75, 58, 0.28);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(14px) scale(0.97);
+            pointer-events: none;
+            transition: opacity 0.22s ease, transform 0.22s ease;
+        }
+        #samatat-chat-panel.open {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            pointer-events: auto;
+        }
+        .sc-msg-user {
+            align-self: flex-end;
+            background: #115E49;
+            color: #FFFDF5;
+            border-radius: 16px 16px 4px 16px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            max-width: 85%;
+            line-height: 1.45;
+        }
+        .sc-msg-bot {
+            align-self: flex-start;
+            background: #FBF7E9;
+            color: #0D4B3A;
+            border: 1px solid rgba(17, 94, 73, 0.14);
+            border-radius: 16px 16px 16px 4px;
+            padding: 10px 14px;
+            font-size: 13.5px;
+            max-width: 88%;
+            line-height: 1.5;
+        }
+        .sc-msg-bot a {
+            color: #115E49;
+            font-weight: 700;
+            text-decoration: underline;
+        }
+        .sc-chip {
+            background: #FFFDF5;
+            border: 1px solid rgba(17, 94, 73, 0.25);
+            color: #115E49;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 6px 11px;
+            border-radius: 9999px;
+            cursor: pointer;
+            transition: background 0.15s ease, color 0.15s ease;
+        }
+        .sc-chip:hover {
+            background: #F4C430;
+            border-color: #F4C430;
+            color: #0D4B3A;
+        }
+
+        /* Respect reduced motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-forest-dark font-sans antialiased overflow-x-hidden selection:bg-mustard selection:text-forest-dark">
+
+    <!-- ==================== 1. CLEAN STICKY NAVBAR (NO TOP LANGUAGE TOGGLE) ==================== -->
+    <header id="navbar" class="sticky top-0 z-50 bg-forest/95 backdrop-blur-md border-b border-white/10 transition-shadow duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Unboxed logo.PNG & Brand -->
+                <a href="#top" class="flex items-center gap-3 group min-w-0">
+                    <img src="logo.PNG" alt="Samatat Open Scout Group Logo" class="w-11 h-11 sm:w-12 sm:h-12 object-contain flex-shrink-0 transition-transform duration-300 group-hover:scale-105" onerror="handleImgError(this, 'logo.PNG')">
+                    <div class="leading-tight truncate">
+                        <span class="block font-display font-bold text-white text-base sm:text-lg tracking-tight truncate">Samatat Open Scout Group</span>
+                        <span class="block font-bn text-xs text-cream/85 truncate">সমতট মুক্ত স্কাউট গ্রুপ</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-5 lg:gap-6" aria-label="Main Navigation">
+                    <a href="#about" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">About</a>
+                    <a href="#units" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Units</a>
+                    <a href="#leadership" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Leadership</a>
+                    <a href="#events" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Events</a>
+                    <a href="#gallery" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Gallery</a>
+                    <a href="#faq" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">FAQ</a>
+                    <a href="#join" class="px-5 py-2.5 rounded-full bg-coral hover:bg-coral-dark text-white font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5">Join</a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl bg-forest-light text-white hover:bg-white/15 transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Slide-Down Drawer (NO language toggle) -->
+        <div id="mobile-drawer" class="md:hidden hidden bg-forest-dark border-t border-white/10">
+            <nav class="px-4 py-4 flex flex-col gap-1.5" aria-label="Mobile Navigation">
+                <a href="#about" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">About</a>
+                <a href="#units" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">Units</a>
+                <a href="#leadership" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">Leadership</a>
+                <a href="#events" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">Events</a>
+                <a href="#gallery" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">Gallery</a>
+                <a href="#faq" class="mobile-link px-4 py-3 rounded-xl text-white/95 hover:bg-white/10 font-medium">FAQ</a>
+                <a href="#join" class="mobile-link mt-2 px-4 py-3 rounded-full bg-coral hover:bg-coral-dark text-white text-center font-display font-semibold shadow-md">Join Us / যোগ দিন</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- ==================== 2. HERO SECTION (GRADIENT + MUSTARD UNDERLINES + WAVE) ==================== -->
+        <section class="hero-bg text-white pt-10 sm:pt-14 pb-24 sm:pb-32">
+            <div class="hero-content max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <!-- Top Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-xs sm:text-sm font-medium text-cream mb-6 reveal is-visible">
+                    <span class="text-mustard" aria-hidden="true">★</span>
+                    <span class="font-bn">সমতট মুক্ত স্কাউট গ্রুপ • @samatat_osg</span>
+                </div>
+
+                <!-- Headline with Mustard SVG Curved Underlines beneath "Legacy," and "Skill." -->
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight tracking-tight reveal is-visible">
+                    Shaped by
+                    <span class="relative inline-block">
+                        <span class="relative z-10">Legacy,</span>
+                        <svg class="absolute left-0 -bottom-1 w-full h-3 z-0" viewBox="0 0 180 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M3 10C45 3 135 3 177 9" stroke="#F4C430" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                    <br>
+                    Defined by
+                    <span class="relative inline-block">
+                        <span class="relative z-10">Skill.</span>
+                        <svg class="absolute left-0 -bottom-1 w-full h-3 z-0" viewBox="0 0 140 14" fill="none" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M3 10C38 3 102 3 137 9" stroke="#F4C430" stroke-width="5" stroke-linecap="round"/>
+                        </svg>
+                    </span>
+                </h1>
+
+                <!-- Bilingual Subtitle -->
+                <p class="mt-6 max-w-2xl mx-auto font-bn text-base sm:text-lg text-cream/95 leading-relaxed reveal is-visible">
+                    সেবা, নেতৃত্ব ও অ্যাডভেঞ্চারের মাধ্যমে তরুণদের গড়ে তোলা — Building confident, kind, and prepared youth together.
+                </p>
+
+                <!-- Coral Join Button & Translucent Green Explore Units Button -->
+                <div class="mt-8 flex flex-col items-center justify-center gap-3.5 max-w-md mx-auto reveal is-visible">
+                    <a href="#join" class="w-full px-8 py-4 rounded-full bg-coral hover:bg-coral-dark text-white font-display font-semibold text-base sm:text-lg shadow-lg transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl">
+                        Join the Group / যোগ দিন
+                    </a>
+                    <a href="#units" class="w-full px-8 py-3.5 rounded-full bg-white/10 border-2 border-white/60 hover:border-mustard hover:text-mustard text-white font-display font-semibold text-base transition-all duration-200 hover:-translate-y-0.5">
+                        Explore Units
+                    </a>
+                </div>
+
+                <!-- Hero Highlight Card ("Samatat's 48") -->
+                <div class="mt-10 sm:mt-12 max-w-3xl mx-auto text-left reveal is-visible">
+                    <div class="group rounded-3xl bg-mustard p-2.5 sm:p-3 shadow-2xl transition-transform duration-300 hover:-translate-y-1">
+                        <div class="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-forest-dark overflow-hidden">
+                            <img src="samatats48.JPEG" alt="Samatat's 48 Group Photo" class="card-img-zoom w-full h-full object-cover" decoding="async" onerror="handleImgError(this, 'samatats48.JPEG')">
+                            <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/90 via-forest-dark/25 to-transparent pointer-events-none"></div>
+                            <div class="absolute top-4 left-4">
+                                <span class="inline-block px-4 py-1.5 rounded-full bg-mustard text-forest-dark font-display font-bold text-[11px] uppercase tracking-wider shadow">GROUP HIGHLIGHT</span>
+                            </div>
+                            <div class="absolute bottom-5 left-5 right-5 text-white">
+                                <h2 class="font-display font-bold text-3xl sm:text-4xl leading-tight">Samatat's 48</h2>
+                                <p class="font-bn text-sm sm:text-base text-mustard mt-1">ঐতিহ্য ও দক্ষতার ৪৮ বছরের পথচলা • Oct 2, 2025</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Smooth Cream Bottom Wave Divider -->
+            <div class="absolute bottom-0 left-0 right-0 leading-none pointer-events-none z-10" aria-hidden="true">
+                <svg viewBox="0 0 1440 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-12 sm:h-20 block" preserveAspectRatio="none">
+                    <path d="M0 40C240 95 480 0 720 45C960 90 1200 10 1440 48V100H0V40Z" fill="#FFFDF5"/>
+                </svg>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ANIMATED STAT COUNTERS ==================== -->
+        <section class="bg-cream py-10 sm:py-12">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid sm:grid-cols-3 gap-4 sm:gap-6">
+                    <div class="reveal flex items-center justify-center sm:justify-start gap-4 px-6 py-5 rounded-full bg-cream-warm border border-mustard/40 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                        <span class="font-display font-bold text-3xl sm:text-4xl text-forest stat-counter" data-target="350" data-suffix="+">350+</span>
+                        <div class="leading-tight">
+                            <span class="block font-display font-bold text-sm sm:text-base text-forest-dark">Active Scouts</span>
+                            <span class="block font-bn text-xs text-forest-dark/70">সক্রিয় স্কাউট</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal flex items-center justify-center sm:justify-start gap-4 px-6 py-5 rounded-full bg-cream-warm border border-coral/30 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                        <span class="font-display font-bold text-3xl sm:text-4xl text-coral stat-counter" data-target="50" data-suffix="+">50+</span>
+                        <div class="leading-tight">
+                            <span class="block font-display font-bold text-sm sm:text-base text-forest-dark">Community Projects</span>
+                            <span class="block font-bn text-xs text-forest-dark/70">সমাজসেবামূলক কাজ</span>
+                        </div>
+                    </div>
+
+                    <div class="reveal flex items-center justify-center sm:justify-start gap-4 px-6 py-5 rounded-full bg-cream-warm border border-forest/25 shadow-sm hover:shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                        <span class="font-display font-bold text-3xl sm:text-4xl text-forest stat-counter" data-target="12" data-suffix="+">12+</span>
+                        <div class="leading-tight">
+                            <span class="block font-display font-bold text-sm sm:text-base text-forest-dark">Annual Camps</span>
+                            <span class="block font-bn text-xs text-forest-dark/70">বার্ষিক ক্যাম্প</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. LATEST UPDATES / ANNOUNCEMENTS STRIP ==================== -->
+        <section id="events" aria-label="Latest Updates" class="bg-cream pb-12 sm:pb-14 scroll-mt-20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="reveal rounded-[2rem] bg-white border border-forest/15 shadow-sm p-4 sm:p-5 flex flex-col lg:flex-row items-start lg:items-center gap-4">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-mustard text-forest-dark font-display font-bold text-[11px] uppercase tracking-wider flex-shrink-0">
+                        Latest Updates
+                    </span>
+                    <div class="grid sm:grid-cols-3 gap-3 w-full">
+                        <a href="#timeline" class="group flex items-center gap-3 p-2.5 rounded-2xl bg-cream-warm/80 hover:bg-cream-warm border border-forest/10 transition-all hover:-translate-y-0.5">
+                            <span class="px-2.5 py-1 rounded-full bg-coral text-white font-display font-bold text-[10px] flex-shrink-0">Aug 14, 2026</span>
+                            <span class="text-xs font-medium text-forest-dark group-hover:text-forest truncate">Cub Holiday 2026</span>
+                        </a>
+                        <a href="#timeline" class="group flex items-center gap-3 p-2.5 rounded-2xl bg-cream-warm/80 hover:bg-cream-warm border border-forest/10 transition-all hover:-translate-y-0.5">
+                            <span class="px-2.5 py-1 rounded-full bg-forest text-white font-display font-bold text-[10px] flex-shrink-0">Dec 6, 2025</span>
+                            <span class="text-xs font-medium text-forest-dark group-hover:text-forest truncate">Memorial Session</span>
+                        </a>
+                        <a href="#timeline" class="group flex items-center gap-3 p-2.5 rounded-2xl bg-cream-warm/80 hover:bg-cream-warm border border-forest/10 transition-all hover:-translate-y-0.5">
+                            <span class="px-2.5 py-1 rounded-full bg-forest-dark text-mustard font-display font-bold text-[10px] flex-shrink-0">Oct 2, 2025</span>
+                            <span class="text-xs font-medium text-forest-dark group-hover:text-forest truncate">Samatat's 48</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. ABOUT US ==================== -->
+        <section id="about" class="bg-cream-warm py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 space-y-6 reveal">
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm">
+                            About Us / আমাদের সম্পর্কে
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark leading-tight">
+                            Learning Through Scouting &amp; Service.
+                        </h2>
+                        <p class="font-bn text-base sm:text-lg text-forest-dark/80 leading-relaxed">
+                            From campfires and pioneering knots to serving the community with a smile. আমরা হাতে-কলমে শিক্ষা ও দলগত কাজের মাধ্যমে প্রতিটি সদস্যকে আত্মবিশ্বাসী ও দায়িত্বশীল নাগরিক হিসেবে গড়ে তুলি।
+                        </p>
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#join" class="px-7 py-3 rounded-full bg-coral hover:bg-coral-dark text-white font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                                Join Us / যোগ দিন
+                            </a>
+                            <a href="#gallery" class="px-7 py-3 rounded-full bg-white border border-coral/40 text-forest-dark hover:border-coral font-display font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5">
+                                Our Moments
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 grid sm:grid-cols-2 gap-6 items-center reveal">
+                        <div class="group rounded-[2rem] bg-forest p-2.5 shadow-xl transform sm:-rotate-2 hover:rotate-0 transition-transform duration-300">
+                            <div class="rounded-[1.5rem] bg-white overflow-hidden">
+                                <div class="aspect-[4/3] bg-forest-dark overflow-hidden">
+                                    <img src="memorial-session.JPEG" alt="Memorial Session — Remembering former president K. M. Azaduzzaman" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover" onerror="handleImgError(this, 'memorial-session.JPEG')">
+                                </div>
+                                <div class="p-4">
+                                    <h3 class="font-display font-bold text-lg text-forest-dark">Memorial Session</h3>
+                                    <p class="text-xs text-forest-dark/70 mt-1">Remembering former president K. M. Azaduzzaman</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="group rounded-[2rem] bg-mustard p-2.5 shadow-xl transform sm:rotate-2 hover:rotate-0 transition-transform duration-300">
+                            <div class="relative rounded-[1.5rem] bg-forest-dark overflow-hidden">
+                                <div class="aspect-[4/3] overflow-hidden">
+                                    <img src="ranga-haat.JPEG" alt="রাঙা হাত ৩.০ — Ranga Hat 3.0" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover" onerror="handleImgError(this, 'ranga-haat.JPEG')">
+                                </div>
+                                <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider shadow">Community</span>
+                                <div class="p-4 bg-forest-dark text-white">
+                                    <h3 class="font-bn font-bold text-xl">রাঙা হাত ৩.০</h3>
+                                    <p class="text-xs text-cream/85 mt-1">Sharing joy and henna colors with street children — Mar 18.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 6. SCOUTING UNITS ==================== -->
+        <section id="units" class="bg-cream py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">
+                        Our Units / <span class="text-forest">শাখাসমূহ</span>
+                    </h2>
+                    <p class="font-bn text-sm sm:text-base text-forest-dark/75 mt-4">প্রতিটি বয়সের জন্য স্কাউটিং — Explore our three progressive units.</p>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Cub Scouts (6-10) -->
+                    <article class="reveal group rounded-[2rem] bg-white border border-forest/15 shadow-lg overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5">
+                        <div class="relative aspect-[4/3] bg-forest-dark overflow-hidden">
+                            <img src="cub-holiday-2.JPEG" alt="Cub Scouts — কাব স্কাউট" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover" onerror="handleImgError(this, 'cub-holiday-2.JPEG')">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider shadow">Fun &amp; Games</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                            <p class="text-sm text-forest-dark/80 leading-relaxed">
+                                Outdoor play, Cub Holiday adventures, teamwork, and learning to “Do Your Best / যথাসাধ্য চেষ্টা করা”.
+                            </p>
+                            <a href="#join" data-select-unit="Cub Scouts (Ages 6–10)" class="unit-apply-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-cream-warm hover:bg-mustard text-forest-dark font-display font-semibold text-xs border border-forest/15 transition-colors">
+                                Apply for Cub Scouts →
+                            </a>
+                        </div>
+                        <div class="bg-forest text-white p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white text-forest-dark font-display font-bold text-[11px] uppercase tracking-wider mb-2">Ages 6–10</span>
+                            <h3 class="font-display font-bold text-2xl">Cub Scouts</h3>
+                            <p class="font-bn text-xs text-cream/85 mt-0.5">কাব স্কাউট • যথাসাধ্য চেষ্টা করা</p>
+                        </div>
+                    </article>
+
+                    <!-- Scouts (11-16) -->
+                    <article class="reveal group rounded-[2rem] bg-white border border-coral/20 shadow-lg overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5">
+                        <div class="relative aspect-[4/3] bg-forest-dark overflow-hidden">
+                            <img src="investiture-boys.JPEG" alt="Scouts — স্কাউট" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover" onerror="handleImgError(this, 'investiture-boys.JPEG')">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider shadow">Core Unit</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                            <p class="text-sm text-forest-dark/80 leading-relaxed">
+                                Camping, pioneering knots, patrol teamwork, and learning to lead with “Be Prepared / সদা প্রস্তুত”.
+                            </p>
+                            <a href="#join" data-select-unit="Scouts (Ages 11–16)" class="unit-apply-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-cream-warm hover:bg-coral hover:text-white text-forest-dark font-display font-semibold text-xs border border-coral/25 transition-colors">
+                                Apply for Scouts →
+                            </a>
+                        </div>
+                        <div class="bg-coral text-white p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-white text-coral-dark font-display font-bold text-[11px] uppercase tracking-wider mb-2">Ages 11–16</span>
+                            <h3 class="font-display font-bold text-2xl">Scouts</h3>
+                            <p class="font-bn text-xs text-white/90 mt-0.5">স্কাউট • সদা প্রস্তুত</p>
+                        </div>
+                    </article>
+
+                    <!-- Rover Scouts (17-25) -->
+                    <article class="reveal group rounded-[2rem] bg-white border border-mustard/40 shadow-lg overflow-hidden flex flex-col transition-transform duration-300 hover:-translate-y-1.5">
+                        <div class="relative aspect-[4/3] bg-forest-dark overflow-hidden">
+                            <img src="investiture-girls.JPEG" alt="Rover Scouts — রোভার স্কাউট" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover" onerror="handleImgError(this, 'investiture-girls.JPEG')">
+                            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider shadow">Service</span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                            <p class="text-sm text-forest-dark/80 leading-relaxed">
+                                Community service projects, Girl-in-Scouting leadership, and national camps guided by “Service / সেবারত”.
+                            </p>
+                            <a href="#join" data-select-unit="Rover Scouts (Ages 17–25)" class="unit-apply-btn inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-cream-warm hover:bg-forest-dark hover:text-white text-forest-dark font-display font-semibold text-xs border border-forest/20 transition-colors">
+                                Apply for Rover Scouts →
+                            </a>
+                        </div>
+                        <div class="bg-forest-dark text-white p-6">
+                            <span class="inline-block px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[11px] uppercase tracking-wider mb-2">Ages 17–25</span>
+                            <h3 class="font-display font-bold text-2xl">Rover Scouts</h3>
+                            <p class="font-bn text-xs text-cream/85 mt-0.5">রোভার স্কাউট • সেবারত</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. LEADERSHIP PROFILES ==================== -->
+        <section id="leadership" class="bg-cream-warm py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto mb-12 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm mb-3">
+                        Our Leadership / আমাদের নেতৃত্ব
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">Guiding Samatat</h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-6 lg:gap-8">
+                    <article class="reveal group rounded-[2rem] bg-white border border-forest/10 p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center gap-5">
+                        <div class="w-28 h-28 rounded-2xl overflow-hidden bg-forest-dark flex-shrink-0 border-2 border-mustard">
+                            <img src="president.JPEG" alt="Mohammad Atiquzzaman (Ripon)" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover object-top" onerror="handleImgError(this, 'president.JPEG')">
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest text-white font-display font-bold text-[11px] uppercase tracking-wider mb-2">President</span>
+                            <h3 class="font-display font-bold text-xl text-forest-dark leading-snug">Mohammad Atiquzzaman (Ripon)</h3>
+                            <p class="font-bn text-xs text-forest-dark/70 mt-1">Samatat Open Scout Group</p>
+                        </div>
+                    </article>
+
+                    <article class="reveal group rounded-[2rem] bg-white border border-coral/15 p-6 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col sm:flex-row items-center gap-5">
+                        <div class="w-28 h-28 rounded-2xl overflow-hidden bg-forest-dark flex-shrink-0 border-2 border-coral">
+                            <img src="secretary.JPEG" alt="Mohammad Iqbal Hossain Patoari" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover object-top" onerror="handleImgError(this, 'secretary.JPEG')">
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <span class="inline-block px-3 py-1 rounded-full bg-coral text-white font-display font-bold text-[11px] uppercase tracking-wider mb-2">Secretary</span>
+                            <h3 class="font-display font-bold text-xl text-forest-dark leading-snug">Mohammad Iqbal Hossain Patoari</h3>
+                            <p class="font-bn text-xs text-forest-dark/70 mt-1">Samatat Open Scout Group</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. TIMELINE / MILESTONES ==================== -->
+        <section id="timeline" class="bg-cream py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-cream-warm border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm mb-3">
+                        Milestones / মাইলফলক
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">Recent Journey</h2>
+                </div>
+
+                <div class="relative border-l-4 border-forest/20 ml-3 sm:ml-6 space-y-6">
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-coral border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-coral/20 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-coral text-white font-display font-bold text-[10px] uppercase tracking-wider">Aug 14, 2026</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Cub Holiday 2026</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Viqarunnisa Noon School &amp; College — nearly 1,700 Cub Scouts celebrating outdoor scouting together.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest text-white font-display font-bold text-[10px] uppercase tracking-wider">Dec 6, 2025</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Memorial Session</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Remembering former president K. M. Azaduzzaman with respect and prayers.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-mustard border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-mustard/40 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider">Oct 2, 2025</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Samatat's 48</h3>
+                            <p class="font-bn text-sm text-forest-dark/80 mt-1">ঐতিহ্য ও দক্ষতার ৪৮ বছরের পথচলা — Celebrating 48 years of legacy and skill.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest-light border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest-light text-white font-display font-bold text-[10px] uppercase tracking-wider">Sep 25, 2025</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Morning Camp Meal Prep &amp; Field Prep</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Hands-on camp ground setup, carrying poles, and serving breakfast together.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-mustard border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-mustard/40 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-cream-warm border border-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider">Mar 18</span>
+                            <h3 class="font-bn font-bold text-lg sm:text-xl text-forest-dark mt-2">রাঙা হাত ৩.০ (Ranga Hat 3.0)</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Community service sharing joy and henna colors with street children.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-forest-dark text-white font-display font-bold text-[10px] uppercase tracking-wider">Dec 28, 2024</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Chap Shamlao 3.0</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Winter Badminton Tournament at Dhanmondi Lake.</p>
+                        </div>
+                    </div>
+
+                    <div class="reveal relative pl-7 sm:pl-10">
+                        <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-coral border-4 border-cream shadow"></span>
+                        <div class="rounded-2xl bg-white border border-coral/20 p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <span class="inline-block px-3 py-1 rounded-full bg-coral text-white font-display font-bold text-[10px] uppercase tracking-wider">Sep 14, 2024</span>
+                            <h3 class="font-display font-bold text-lg sm:text-xl text-forest-dark mt-2">Scarf &amp; Girl-in-Scouting Investiture</h3>
+                            <p class="text-sm text-forest-dark/80 mt-1">Welcoming new Scouts and Girl-in-Scouting members into the Samatat family.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 9. CATEGORY-FILTERABLE PHOTOGRAPHY GALLERY ==================== -->
+        <section id="gallery" class="bg-cream-warm py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm mb-3">
+                        Gallery / কার্যক্রম
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">Moments That Shape Us</h2>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 reveal" role="tablist" aria-label="Gallery Categories">
+                    <button type="button" data-filter="all" class="filter-pill px-5 py-2 rounded-full bg-forest text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition-all">All</button>
+                    <button type="button" data-filter="camps" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Camps</button>
+                    <button type="button" data-filter="ceremonies" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Ceremonies</button>
+                    <button type="button" data-filter="community" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Community</button>
+                    <button type="button" data-filter="sports" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Sports</button>
+                </div>
+
+                <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 10. FAQ ACCORDION ==================== -->
+        <section id="faq" class="bg-cream py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-cream-warm border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm mb-3">
+                        FAQ / প্রশ্নোত্তর
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-forest-dark">Common Questions</h2>
+                </div>
+
+                <div class="space-y-3 reveal">
+                    <details class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm group">
+                        <summary class="font-display font-bold text-base sm:text-lg text-forest-dark cursor-pointer list-none flex items-center justify-between gap-4">
+                            <span>Which age groups can join Samatat Open Scout Group?</span>
+                            <span class="text-coral text-xl leading-none">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-forest-dark/80 leading-relaxed">
+                            We have three progressive sections: <strong>Cub Scouts</strong> (Ages 6–10), <strong>Scouts</strong> (Ages 11–16), and <strong>Rover Scouts</strong> (Ages 17–25).
+                        </p>
+                    </details>
+
+                    <details class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm group">
+                        <summary class="font-display font-bold text-base sm:text-lg text-forest-dark cursor-pointer list-none flex items-center justify-between gap-4">
+                            <span>How do I apply for membership?</span>
+                            <span class="text-coral text-xl leading-none">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-forest-dark/80 leading-relaxed">
+                            Scroll to the <a href="#join" class="text-forest font-semibold underline">Join Us / যোগ দিন</a> section below, fill in your details, and submit—or copy your inquiry text to share directly with <strong>@samatat_osg</strong>.
+                        </p>
+                    </details>
+
+                    <details class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm group">
+                        <summary class="font-display font-bold text-base sm:text-lg text-forest-dark cursor-pointer list-none flex items-center justify-between gap-4">
+                            <span>What camps and community initiatives does Samatat organize?</span>
+                            <span class="text-coral text-xl leading-none">+</span>
+                        </summary>
+                        <p class="mt-3 text-sm text-forest-dark/80 leading-relaxed">
+                            Highlights include Cub Holiday 2026 (at Viqarunnisa Noon School &amp; College), Samatat's 48, Ranga Hat 3.0 (রাঙা হাত ৩.০), Chap Shamlao 3.0, investiture ceremonies, and memorial gatherings.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. MEMBERSHIP APPLICATION FORM (#join) ==================== -->
+        <section id="join" class="bg-forest text-white py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10 reveal">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-white/10 border border-white/20 text-xs font-display font-bold uppercase tracking-wider text-mustard mb-3">
+                        Join Us / যোগ দিন
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-5xl">Start Your Scouting Journey</h2>
+                    <p class="font-bn text-cream/85 text-sm sm:text-base mt-3">কাব স্কাউট, স্কাউট বা রোভার স্কাউটে যোগ দিতে নিচের ফর্মটি পূরণ করুন।</p>
+                </div>
+
+                <form id="join-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="reveal rounded-[2rem] bg-white text-forest-dark p-6 sm:p-10 shadow-2xl space-y-5" novalidate>
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="j-name" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Full Name *</label>
+                            <input id="j-name" name="name" type="text" required placeholder="Your full name" class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-cream focus:border-forest text-sm">
+                        </div>
+                        <div>
+                            <label for="j-age" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Age *</label>
+                            <input id="j-age" name="age" type="number" min="6" max="35" required placeholder="e.g. 14" class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-cream focus:border-forest text-sm">
+                        </div>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-5">
+                        <div>
+                            <label for="j-unit" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Preferred Unit *</label>
+                            <select id="j-unit" name="unit" required class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-cream focus:border-forest text-sm">
+                                <option value="">Select a unit...</option>
+                                <option value="Cub Scouts (Ages 6–10)">Cub Scouts (Ages 6–10)</option>
+                                <option value="Scouts (Ages 11–16)">Scouts (Ages 11–16)</option>
+                                <option value="Rover Scouts (Ages 17–25)">Rover Scouts (Ages 17–25)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="j-contact" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Phone / Email *</label>
+                            <input id="j-contact" name="contact" type="text" required placeholder="01XXXXXXXXX or email" class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-cream focus:border-forest text-sm">
+                        </div>
+                    </div>
+
+                    <div id="guardian-fields" class="hidden rounded-2xl bg-cream-warm border border-mustard/50 p-4 sm:p-5 space-y-4">
+                        <p class="text-xs font-display font-bold uppercase tracking-wider text-forest">Parent / Guardian Information (Required for under 18)</p>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="j-guardian-name" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Guardian Name</label>
+                                <input id="j-guardian-name" name="guardian_name" type="text" placeholder="Parent or guardian name" class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-white focus:border-forest text-sm">
+                            </div>
+                            <div>
+                                <label for="j-guardian-phone" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Guardian Phone</label>
+                                <input id="j-guardian-phone" name="guardian_phone" type="text" placeholder="01XXXXXXXXX" class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-white focus:border-forest text-sm">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="j-note" class="block text-xs font-display font-bold uppercase tracking-wider mb-1.5">Message (Optional)</label>
+                        <textarea id="j-note" name="message" rows="3" placeholder="Any questions or scouting experience..." class="w-full px-4 py-3 rounded-2xl border border-forest/20 bg-cream focus:border-forest text-sm resize-none"></textarea>
+                    </div>
+
+                    <div id="form-feedback" class="hidden p-4 rounded-2xl text-sm border" role="alert"></div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-3 pt-2">
+                        <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-coral hover:bg-coral-dark text-white font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5">
+                            Submit Application / আবেদন করুন
+                        </button>
+                        <button type="button" id="copy-inquiry-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-forest/25 text-forest-dark hover:border-forest font-display font-semibold text-xs transition-colors">
+                            Copy Inquiry Text
+                        </button>
+                        <a id="mailto-fallback" href="mailto:samatat.osg@example.com?subject=Samatat%20Open%20Scout%20Group%20Membership%20Inquiry" class="w-full sm:w-auto text-center px-5 py-3.5 rounded-full bg-cream-warm border border-forest/20 text-forest-dark hover:border-forest font-display font-semibold text-xs transition-colors">
+                            Email Inquiry
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 12. FOOTER ==================== -->
+    <footer class="bg-forest-dark text-cream/85 py-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <img src="logo.PNG" alt="Samatat Open Scout Group Logo" class="w-10 h-10 object-contain flex-shrink-0" onerror="handleImgError(this, 'logo.PNG')">
+                <div>
+                    <p class="font-display font-bold text-white text-sm">Samatat Open Scout Group</p>
+                    <p class="font-bn text-xs text-cream/70">সমতট মুক্ত স্কাউট গ্রুপ • @samatat_osg</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-5 text-xs font-medium">
+                <a href="#about" class="hover:text-mustard transition-colors">About</a>
+                <a href="#units" class="hover:text-mustard transition-colors">Units</a>
+                <a href="#leadership" class="hover:text-mustard transition-colors">Leadership</a>
+                <a href="#events" class="hover:text-mustard transition-colors">Events</a>
+                <a href="#gallery" class="hover:text-mustard transition-colors">Gallery</a>
+                <a href="#faq" class="hover:text-mustard transition-colors">FAQ</a>
+                <a href="#join" class="hover:text-mustard transition-colors">Join</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== FULLSCREEN LIGHTBOX ==================== -->
+    <div id="lightbox" class="fixed inset-0 z-[100] hidden bg-forest-dark/95 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Photo Lightbox">
+        <button id="lb-close" type="button" aria-label="Close lightbox" class="absolute top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+        <button id="lb-prev" type="button" aria-label="Previous photo" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center">
+            <img id="lb-img" src="" alt="" class="max-h-[74vh] w-auto rounded-2xl border-2 border-mustard/50 shadow-2xl object-contain">
+            <div class="text-center mt-4 px-4">
+                <span id="lb-meta" class="inline-block px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider"></span>
+                <h3 id="lb-title" class="font-display font-bold text-xl sm:text-2xl text-white mt-2"></h3>
+                <p id="lb-sub" class="font-bn text-sm text-cream/85 mt-1"></p>
+            </div>
+        </div>
+        <button id="lb-next" type="button" aria-label="Next photo" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+        </button>
+    </div>
+
+    <!-- ==================== BACK TO TOP BUTTON ==================== -->
+    <button id="back-to-top" type="button" aria-label="Back to top" class="fixed bottom-5 right-24 z-40 w-11 h-11 rounded-full bg-forest hover:bg-forest-dark text-mustard border-2 border-mustard/60 shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 hover:-translate-y-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <!-- ==================== 13. SAMATAT AI ASSISTANT WIDGET ==================== -->
+    <button id="samatat-chat-btn" type="button" aria-label="Open Samatat AI Assistant" aria-expanded="false" aria-controls="samatat-chat-panel">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+    </button>
+
+    <section id="samatat-chat-panel" role="dialog" aria-label="Samatat AI Assistant">
+        <div class="bg-forest text-cream px-4 py-3 flex items-center justify-between">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <img src="logo.PNG" alt="Samatat Logo" class="w-8 h-8 object-contain flex-shrink-0" onerror="handleImgError(this, 'logo.PNG')">
+                <div class="truncate">
+                    <div class="font-display font-bold text-sm leading-tight truncate">Samatat AI Assistant</div>
+                    <div class="font-bn text-[11px] text-mustard truncate">সমতট মুক্ত স্কাউট গ্রুপ • EN / বাংলা</div>
+                </div>
+            </div>
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button id="sc-reset-btn" type="button" class="px-2.5 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold transition-colors">New</button>
+                <button id="sc-close-btn" type="button" aria-label="Close chat" class="w-7 h-7 rounded-lg hover:bg-white/15 text-lg leading-none flex items-center justify-center transition-colors">×</button>
+            </div>
+        </div>
+
+        <div id="sc-messages" class="flex-1 overflow-y-auto p-3.5 flex flex-col gap-2.5 bg-cream"></div>
+        <div id="sc-suggestions" class="px-3.5 pb-2.5 flex flex-wrap gap-1.5 bg-cream"></div>
+
+        <form id="sc-form" class="border-t border-forest/15 p-2.5 flex gap-2 bg-cream-warm">
+            <input id="sc-input" type="text" maxlength="500" placeholder="Ask in English or বাংলা..." aria-label="Ask Samatat AI Assistant" class="flex-1 px-3.5 py-2 rounded-full border border-forest/25 bg-white text-forest-dark text-sm">
+            <button id="sc-send" type="submit" class="px-4 py-2 rounded-full bg-forest hover:bg-forest-dark text-white font-display font-semibold text-xs transition-colors">Send</button>
+        </form>
+    </section>
+
+    <script>
+        function handleImgError(img, filename) {
+            img.onerror = null;
+            const parent = img.parentElement;
+            if (!parent) return;
+            img.style.display = 'none';
+            const box = document.createElement('div');
+            box.className = 'w-full h-full flex flex-col items-center justify-center bg-forest-dark text-cream p-4 text-center';
+            box.innerHTML = `<span class="text-xs font-display font-bold text-mustard uppercase tracking-wider">Add image file:</span><span class="font-mono text-xs mt-1 break-all">${filename}</span>`;
+            parent.appendChild(box);
+        }
+
+        const galleryItems = [
+            { src: 'cub-holiday.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Aug 14, 2026', title: 'Cub Holiday 2026', bn: 'কাব হলিডে ২০২৬', desc: 'Viqarunnisa Noon School & College — nearly 1,700 Cub Scouts.' },
+            { src: 'cub-holiday-2.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Aug 14, 2026', title: 'Cub Scouts & Leaders', bn: 'কাব হলিডে ২০২৬ — দলগত মুহূর্ত', desc: 'Smiles and teamwork during Cub Holiday 2026.' },
+            { src: 'ranga-haat.JPEG', cat: 'community', badge: 'COMMUNITY', date: 'Mar 18', title: 'রাঙা হাত ৩.০ (Ranga Hat 3.0)', bn: 'পথশিশুদের সাথে আনন্দ ভাগাভাগি', desc: 'Community service spreading joy with street children.' },
+            { src: 'samatats48.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Oct 2, 2025', title: "Samatat's 48", bn: 'ঐতিহ্য ও দক্ষতার ৪৮ বছর', desc: 'Shaped by Legacy, Defined by Skill.' },
+            { src: 'chap-shamlao.JPEG', cat: 'sports', badge: 'SPORTS', date: 'Dec 28, 2024', title: 'Chap Shamlao 3.0', bn: 'শীতকালীন ব্যাডমিন্টন টুর্নামেন্ট', desc: 'Badminton Tournament at Dhanmondi Lake.' },
+            { src: 'breakfast-prep.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Sep 25, 2025', title: 'Morning Camp Meal Prep', bn: 'ক্যাম্পের সকালের নাস্তা পরিবেশন', desc: 'Serving morning breakfast together at camp.' },
+            { src: 'field-prep.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Sep 25, 2025', title: 'Camp Ground Setup', bn: 'মাঠ প্রস্তুতি ও দলগত কাজ', desc: 'Carrying poles and preparing the camp field.' },
+            { src: 'investiture-boys.JPEG', cat: 'ceremonies', badge: 'CEREMONIES', date: 'Sep 14, 2024', title: 'Scarf / Investiture Ceremony', bn: 'নতুন স্কাউটদের বরণ অনুষ্ঠান', desc: 'Scouts receiving their Samatat scarf.' },
+            { src: 'investiture-girls.JPEG', cat: 'ceremonies', badge: 'CEREMONIES', date: 'Sep 14, 2024', title: 'Girl-in-Scouting Investiture', bn: 'গার্ল-ইন-স্কাউটিং দীক্ষা অনুষ্ঠান', desc: 'Welcoming Girl-in-Scouting members into the group.' },
+            { src: 'memorial-session.JPEG', cat: 'community', badge: 'COMMUNITY', date: 'Dec 6, 2025', title: 'Memorial Session', bn: 'স্মরণসভা ও দোয়া মাহফিল', desc: 'For former president K. M. Azaduzzaman.' },
+            { src: 'president.JPEG', cat: 'ceremonies', badge: 'LEADERSHIP', date: 'Leadership', title: 'Mohammad Atiquzzaman (Ripon)', bn: 'সভাপতি — সমতট মুক্ত স্কাউট গ্রুপ', desc: 'President, Samatat Open Scout Group.' }
+        ];
+
+        let currentFilter = 'all';
+        let visibleItems = [...galleryItems];
+        let activeIndex = 0;
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        function renderGallery() {
+            visibleItems = currentFilter === 'all'
+                ? galleryItems
+                : galleryItems.filter(item => item.cat === currentFilter);
+
+            galleryGrid.innerHTML = '';
+            visibleItems.forEach((item, idx) => {
+                const card = document.createElement('article');
+                card.className = 'group rounded-[2rem] bg-white border border-forest/10 shadow-md hover:shadow-xl overflow-hidden flex flex-col cursor-pointer transition-all duration-300 hover:-translate-y-1';
+                card.setAttribute('tabindex', '0');
+                card.innerHTML = `
+                    <div class="relative aspect-[4/3] bg-forest-dark overflow-hidden">
+                        <img src="${item.src}" alt="${item.title}" loading="lazy" decoding="async" class="card-img-zoom w-full h-full object-cover ${item.src === 'president.JPEG' ? 'object-top' : ''}" onerror="handleImgError(this, '${item.src}')">
+                        <div class="absolute inset-0 bg-gradient-to-t from-forest-dark/70 via-transparent to-transparent pointer-events-none"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-mustard text-forest-dark font-display font-bold text-[10px] uppercase tracking-wider shadow">${item.badge}</span>
+                        <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-forest-dark/80 text-white font-display font-medium text-[10px] shadow">${item.date}</span>
+                        <h3 class="absolute bottom-3 left-4 right-4 font-display font-bold text-lg text-white leading-snug">${item.title}</h3>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <p class="font-bn text-xs font-semibold text-forest">${item.bn}</p>
+                            <p class="text-sm text-forest-dark/80 mt-1">${item.desc}</p>
+                        </div>
+                        <span class="inline-flex items-center gap-1 mt-4 text-xs font-display font-bold text-coral group-hover:translate-x-1 transition-transform">View details →</span>
+                    </div>
+                `;
+                card.addEventListener('click', () => openLightbox(idx));
+                card.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openLightbox(idx);
+                    }
+                });
+                galleryGrid.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.filter-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                currentFilter = btn.dataset.filter;
+                document.querySelectorAll('.filter-pill').forEach(b => {
+                    b.classList.remove('bg-forest', 'text-white');
+                    b.classList.add('bg-white', 'text-forest-dark', 'border', 'border-forest/15');
+                });
+                btn.classList.add('bg-forest', 'text-white');
+                btn.classList.remove('bg-white', 'text-forest-dark', 'border', 'border-forest/15');
+                renderGallery();
+            });
+        });
+
+        const lightbox = document.getElementById('lightbox');
+        const lbImg = document.getElementById('lb-img');
+        const lbMeta = document.getElementById('lb-meta');
+        const lbTitle = document.getElementById('lb-title');
+        const lbSub = document.getElementById('lb-sub');
+
+        function updateLightbox() {
+            const item = visibleItems[activeIndex];
+            if (!item) return;
+            lbImg.src = item.src;
+            lbImg.alt = item.title;
+            lbMeta.textContent = `${item.badge} • ${item.date}`;
+            lbTitle.textContent = item.title;
+            lbSub.textContent = `${item.bn} — ${item.desc}`;
+        }
+
+        function openLightbox(idx) {
+            activeIndex = idx;
+            updateLightbox();
+            lightbox.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            lightbox.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function stepLightbox(dir) {
+            activeIndex = (activeIndex + dir + visibleItems.length) % visibleItems.length;
+            updateLightbox();
+        }
+
+        document.getElementById('lb-close').addEventListener('click', closeLightbox);
+        document.getElementById('lb-prev').addEventListener('click', () => stepLightbox(-1));
+        document.getElementById('lb-next').addEventListener('click', () => stepLightbox(1));
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+        document.addEventListener('keydown', (e) => {
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowLeft') stepLightbox(-1);
+            if (e.key === 'ArrowRight') stepLightbox(1);
+        });
+        let touchStartX = 0;
+        lightbox.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        lightbox.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].screenX - touchStartX;
+            if (Math.abs(diff) > 50) stepLightbox(diff > 0 ? -1 : 1);
+        }, { passive: true });
+
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const menuIconOpen = document.getElementById('menu-icon-open');
+        const menuIconClose = document.getElementById('menu-icon-close');
+
+        function setMobileMenu(open) {
+            if (!mobileDrawer || !mobileMenuBtn) return;
+            mobileDrawer.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+            if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = !mobileDrawer.classList.contains('hidden');
+                setMobileMenu(!isOpen);
+            });
+        }
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const revealEls = document.querySelectorAll('.reveal');
+        if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+        } else {
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            revealEls.forEach(el => revealObserver.observe(el));
+        }
+
+        const statCounters = document.querySelectorAll('.stat-counter');
+        function animateCounter(el) {
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            if (isNaN(target) || prefersReducedMotion) {
+                el.textContent = `${target}${suffix}`;
+                return;
+            }
+            const duration = 1200;
+            const startTime = performance.now();
+            function tick(now) {
+                const progress = Math.min((now - startTime) / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                el.textContent = `${Math.floor(eased * target)}${suffix}`;
+                if (progress < 1) {
+                    requestAnimationFrame(tick);
+                } else {
+                    el.textContent = `${target}${suffix}`;
+                }
+            }
+            requestAnimationFrame(tick);
+        }
+
+        if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+            const counterObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.4 });
+            statCounters.forEach(el => counterObserver.observe(el));
+        }
+
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('back-to-top');
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            const scrollY = window.scrollY;
+            navbar.classList.toggle('shadow-lg', scrollY > 12);
+            const showBtn = scrollY > 400;
+            backToTop.classList.toggle('opacity-0', !showBtn);
+            backToTop.classList.toggle('pointer-events-none', !showBtn);
+
+            let currentId = '';
+            sections.forEach(sec => {
+                const top = sec.offsetTop - 130;
+                if (scrollY >= top) currentId = sec.id;
+            });
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+            });
+        }, { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const ageInput = document.getElementById('j-age');
+        const unitSelect = document.getElementById('j-unit');
+        const guardianFields = document.getElementById('guardian-fields');
+
+        function updateGuardianVisibility() {
+            const age = parseInt(ageInput.value, 10);
+            const unit = unitSelect.value;
+            const needsGuardian = (!isNaN(age) && age < 18) || unit.includes('Cub Scouts') || unit.includes('Scouts (Ages 11');
+            guardianFields.classList.toggle('hidden', !needsGuardian);
+        }
+
+        ageInput.addEventListener('input', updateGuardianVisibility);
+        unitSelect.addEventListener('change', updateGuardianVisibility);
+        document.querySelectorAll('.unit-apply-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                unitSelect.value = btn.dataset.selectUnit;
+                updateGuardianVisibility();
+            });
+        });
+
+        const joinForm = document.getElementById('join-form');
+        const formFeedback = document.getElementById('form-feedback');
+        joinForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            if (!joinForm.checkValidity()) {
+                joinForm.reportValidity();
+                return;
+            }
+            const action = joinForm.getAttribute('action');
+            if (!action || action.includes('YOUR_FORM_ID')) {
+                formFeedback.className = 'p-4 rounded-2xl text-sm border border-mustard bg-mustard/20 text-forest-dark';
+                formFeedback.innerHTML = '<strong>Form endpoint not configured yet.</strong> Replace <code>YOUR_FORM_ID</code> with your Formspree ID, or use <strong>Copy Inquiry Text</strong> / <strong>Email Inquiry</strong> below to contact <strong>@samatat_osg</strong>.';
+                return;
+            }
+            try {
+                const res = await fetch(action, {
+                    method: 'POST',
+                    body: new FormData(joinForm),
+                    headers: { 'Accept': 'application/json' }
+                });
+                if (res.ok) {
+                    formFeedback.className = 'p-4 rounded-2xl text-sm border border-forest/30 bg-forest/10 text-forest-dark';
+                    formFeedback.textContent = 'Thank you! Your application has been received by Samatat Open Scout Group.';
+                    joinForm.reset();
+                    updateGuardianVisibility();
+                } else {
+                    formFeedback.className = 'p-4 rounded-2xl text-sm border border-coral/40 bg-coral/10 text-coral-dark';
+                    formFeedback.textContent = 'Unable to submit right now. Please try again or copy your inquiry text.';
+                }
+            } catch (err) {
+                formFeedback.className = 'p-4 rounded-2xl text-sm border border-coral/40 bg-coral/10 text-coral-dark';
+                formFeedback.textContent = 'Network error. Please check your connection and try again.';
+            }
+        });
+
+        document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
+            const lines = [
+                'Samatat Open Scout Group (@samatat_osg) — Membership Inquiry',
+                `Name: ${document.getElementById('j-name').value || '-'}`,
+                `Age: ${document.getElementById('j-age').value || '-'}`,
+                `Unit: ${document.getElementById('j-unit').value || '-'}`,
+                `Contact: ${document.getElementById('j-contact').value || '-'}`
+            ];
+            if (!guardianFields.classList.contains('hidden')) {
+                lines.push(`Guardian Name: ${document.getElementById('j-guardian-name').value || '-'}`);
+                lines.push(`Guardian Phone: ${document.getElementById('j-guardian-phone').value || '-'}`);
+            }
+            lines.push(`Message: ${document.getElementById('j-note').value || '-'}`);
+
+            const ta = document.createElement('textarea');
+            ta.value = lines.join('\n');
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+
+            formFeedback.className = 'p-4 rounded-2xl text-sm border border-forest/25 bg-cream-warm text-forest-dark';
+            formFeedback.textContent = 'Inquiry text copied! You can paste and send it directly to @samatat_osg.';
+        });
+
+        (() => {
+            const API_ENDPOINT = 'https://samatat-ai-api.vercel.app/api/chat';
+            const btn = document.getElementById('samatat-chat-btn');
+            const panel = document.getElementById('samatat-chat-panel');
+            const closeBtn = document.getElementById('sc-close-btn');
+            const resetBtn = document.getElementById('sc-reset-btn');
+            const messagesEl = document.getElementById('sc-messages');
+            const suggestionsEl = document.getElementById('sc-suggestions');
+            const form = document.getElementById('sc-form');
+            const input = document.getElementById('sc-input');
+            const sendBtn = document.getElementById('sc-send');
+
+            const SUGGESTIONS = [
+                'What are the scouting units?',
+                'How can I join?',
+                'সমতটের নেতৃত্ব কারা?',
+                'Tell me about Cub Holiday 2026'
+            ];
+
+            let history = [];
+            let lastSentAt = 0;
+
+            function escapeHtml(str) {
+                return String(str)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+            }
+
+            function formatBotReply(text) {
+                const escaped = escapeHtml(text);
+                return escaped
+                    .replace(/\[([^\]]+)\]\((#[a-zA-Z0-9_-]+)\)/g, '<a href="$2">$1</a>')
+                    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\n/g, '<br>');
+            }
+
+            function addBubble(role, text) {
+                const div = document.createElement('div');
+                div.className = role === 'user' ? 'sc-msg-user' : 'sc-msg-bot';
+                div.innerHTML = role === 'user' ? escapeHtml(text) : formatBotReply(text);
+                messagesEl.appendChild(div);
+                messagesEl.scrollTop = messagesEl.scrollHeight;
+                return div;
+            }
+
+            function renderSuggestions() {
+                suggestionsEl.innerHTML = '';
+                SUGGESTIONS.forEach(q => {
+                    const chip = document.createElement('button');
+                    chip.type = 'button';
+                    chip.className = 'sc-chip';
+                    chip.textContent = q;
+                    chip.addEventListener('click', () => sendMessage(q));
+                    suggestionsEl.appendChild(chip);
+                });
+            }
+
+            function resetChat() {
+                history = [];
+                messagesEl.innerHTML = '';
+                addBubble(
+                    'assistant',
+                    'Assalamu Alaikum! Welcome to **Samatat Open Scout Group** (@samatat_osg). Ask me about our [Units](#units), [Leadership](#leadership), [Timeline](#timeline), [Gallery](#gallery), or how to [Join Us](#join) — in English or বাংলা.'
+                );
+                renderSuggestions();
+            }
+
+            function toggleChat(open) {
+                const isOpen = open ?? !panel.classList.contains('open');
+                panel.classList.toggle('open', isOpen);
+                btn.setAttribute('aria-expanded', String(isOpen));
+                if (isOpen) input.focus();
+            }
+
+            async function sendMessage(text) {
+                const clean = text.trim();
+                if (!clean) return;
+                const now = Date.now();
+                if (now - lastSentAt < 1200) return;
+                lastSentAt = now;
+
+                suggestionsEl.innerHTML = '';
+                addBubble('user', clean);
+                history.push({ role: 'user', content: clean });
+                input.value = '';
+                sendBtn.disabled = true;
+
+                const loading = addBubble('assistant', 'Thinking...');
+                try {
+                    const res = await fetch(API_ENDPOINT, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ messages: history.slice(-8) })
+                    });
+                    const data = await res.json();
+                    if (!res.ok) throw new Error(data.error || 'Unable to respond right now.');
+                    loading.innerHTML = formatBotReply(data.reply || 'I do not have that information right now.');
+                    history.push({ role: 'assistant', content: data.reply || '' });
+                } catch (err) {
+                    loading.textContent = err.message || 'Connection error. Please try again or reach out to @samatat_osg.';
+                } finally {
+                    sendBtn.disabled = false;
+                    messagesEl.scrollTop = messagesEl.scrollHeight;
+                }
+            }
+
+            btn.addEventListener('click', () => toggleChat());
+            closeBtn.addEventListener('click', () => toggleChat(false));
+            resetBtn.addEventListener('click', resetChat);
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                sendMessage(input.value);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && panel.classList.contains('open')) toggleChat(false);
+            });
+
+            resetChat();
+        })();
+
+        renderGallery();
+    </script>
+</body>
+</html>
