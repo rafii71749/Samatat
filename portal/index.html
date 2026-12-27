@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Members Portal — Samatat Open Scout Group</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/portal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.4/build/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="mobile-topbar">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <img src="../logo.PNG" alt="Samatat Logo" style="width:34px;height:34px;object-fit:contain;" />
+      <strong>Samatat Portal</strong>
+    </div>
+    <button id="mobile-nav-toggle" class="btn-gold" style="padding:8px 14px;font-size:13px;">Menu</button>
+  </div>
+
+  <!-- AUTH VIEW (shown when signed out) -->
+  <section id="auth-view" style="max-width:520px;margin:48px auto;padding:0 16px;">
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px;">
+        <img src="../logo.PNG" alt="Samatat Open Scout Group" style="width:48px;height:48px;object-fit:contain;" />
+        <div>
+          <h1 style="margin:0;font-size:22px;">Samatat Members Portal</h1>
+          <p class="font-bn" style="margin:2px 0 0;font-size:13px;color:var(--muted);">সমতট মুক্ত স্কাউট গ্রুপ • Existing Member Verification Required</p>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:8px;margin-bottom:18px;">
+        <button type="button" class="btn-primary" id="tab-login" style="flex:1;">Login</button>
+        <button type="button" class="btn-gold" id="tab-register" style="flex:1;">Register</button>
+        <button type="button" class="nav-btn" id="tab-forgot" style="width:auto;color:var(--ink);border:1px solid var(--border);">Forgot Password</button>
+      </div>
+
+      <div id="auth-notice" style="display:none;padding:12px 14px;border-radius:14px;margin-bottom:14px;font-size:13px;background:#fef3c7;color:#92400e;"></div>
+
+      <!-- Login Form -->
+      <form id="login-form" style="display:grid;gap:12px;">
+        <label>Email<input type="email" name="email" required style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Password<input type="password" name="password" required style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <button type="submit" class="btn-primary">Sign In</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register-form" style="display:none;gap:12px;">
+        <p style="margin:0;font-size:12.5px;color:var(--muted);background:var(--cream-warm);padding:10px 12px;border-radius:12px;">
+          Accounts start as <strong>Pending</strong>. An administrator must verify your membership before official ID card issuance.
+        </p>
+        <label>Full Name *<input type="text" name="full_name" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Email Address *<input type="email" name="email" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Phone Number *<input type="tel" name="phone" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Date of Birth *<input type="date" name="date_of_birth" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Existing Membership ID (optional)<input type="text" name="requested_member_id" placeholder="e.g. SOSG-2024-019" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Scouting Unit *
+          <select name="unit" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);">
+            <option value="cub">Cub Scout</option>
+            <option value="scout">Scout</option>
+            <option value="rover">Rover Scout</option>
+          </select>
+        </label>
+        <label>Password *<input type="password" name="password" minlength="8" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <label>Profile Photograph (optional, JPG/PNG/WebP)<input type="file" name="avatar" accept="image/jpeg,image/png,image/webp" /></label>
+        <button type="submit" class="btn-coral">Create Account (Pending Approval)</button>
+      </form>
+
+      <!-- Forgot Password Form -->
+      <form id="forgot-form" style="display:none;gap:12px;">
+        <label>Account Email<input type="email" name="email" required style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--border);" /></label>
+        <button type="submit" class="btn-primary">Send Password Reset Link</button>
+      </form>
+
+      <div style="margin-top:16px;text-align:center;">
+        <a href="../index.html" style="color:var(--forest);font-size:13px;font-weight:600;">← Back to Public Samatat Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD SHELL (shown when signed in) -->
+  <div id="portal-shell" class="portal-shell" style="display:none;">
+    <aside id="sidebar" class="sidebar">
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 6px 16px;border-bottom:1px solid rgba(255,255,255,0.14);">
+        <img src="../logo.PNG" alt="Samatat Logo" style="width:40px;height:40px;object-fit:contain;" />
+        <div>
+          <div class="font-display" style="font-weight:700;font-size:15px;">Samatat Portal</div>
+          <div style="font-size:11px;color:var(--mustard);">@samatat_osg</div>
+        </div>
+      </div>
+
+      <button class="nav-btn active" data-section="overview">1. Overview</button>
+      <button class="nav-btn" data-section="profile">2. My Profile</button>
+      <button class="nav-btn" data-section="programs">3. Upcoming Programs</button>
+      <button class="nav-btn" data-section="registrations">4. My Registrations</button>
+      <button class="nav-btn" data-section="id-card">5. Virtual ID Card</button>
+      <button class="nav-btn" data-section="settings">6. Account Settings</button>
+      <button class="nav-btn" id="admin-nav-btn" data-section="admin" style="display:none;border:1px solid rgba(244,196,48,0.45);">Admin Dashboard</button>
+      <button class="nav-btn" id="logout-btn" style="margin-top:auto;color:#fecaca;">7. Logout</button>
+    </aside>
+
+    <main class="main-area">
+      <div id="portal-banner" style="display:none;padding:12px 16px;border-radius:14px;margin-bottom:18px;font-size:13.5px;"></div>
+
+      <!-- 1. OVERVIEW -->
+      <section id="sec-overview" class="portal-sec" style="display:grid;gap:18px;">
+        <div class="card" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;">
+          <div style="display:flex;align-items:center;gap:16px;">
+            <img id="ov-avatar" src="../president.JPEG" alt="Member photo" style="width:72px;height:72px;border-radius:18px;object-fit:cover;border:2px solid var(--mustard);" />
+            <div>
+              <h2 id="ov-welcome" style="margin:0;font-size:24px;">Welcome, Member</h2>
+              <p id="ov-meta" style="margin:4px 0 0;font-size:13.5px;color:var(--muted);">ID: Pending • Unit: — • Designation: —</p>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span id="ov-status" class="badge badge-pending">Pending</span>
+            <button type="button" class="btn-gold" onclick="switchSection('id-card')">Virtual ID Card</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;">
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Upcoming Registered Programs</h3>
+            <div id="ov-registrations">Loading...</div>
+          </div>
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Important Announcements</h3>
+            <ul style="margin:0;padding-left:18px;font-size:13.5px;line-height:1.6;">
+              <li>Official CR80 PDF ID cards require <strong>Active</strong> status and administrator approval.</li>
+              <li>Upload a clear portrait photo for admin review before card issuance.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. MY PROFILE -->
+      <section id="sec-profile" class="portal-sec" style="display:none;">
+        <div class="card" style="max-width:760px;">
+          <h2 style="margin:0 0 14px;">My Profile</h2>
+          <form id="profile-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;">
+            <label>Full Name<input id="pf-name" type="text" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+            <label>Date of Birth<input id="pf-dob" type="date" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+            <label>Email (Read-only)<input id="pf-email" type="email" disabled style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#f3f4f6;" /></label>
+            <label>Phone Number<input id="pf-phone" type="tel" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+            <label>Blood Group<input id="pf-blood" type="text" placeholder="e.g. O+" style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+            <label>Scouting Unit (Admin-controlled)<input id="pf-unit" type="text" disabled style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#f3f4f6;" /></label>
+            <label>Designation (Admin-controlled)<input id="pf-designation" type="text" disabled style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#f3f4f6;" /></label>
+            <label>Membership ID (Admin-controlled)<input id="pf-member-id" type="text" disabled style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:#f3f4f6;" /></label>
+            <div style="grid-column:1/-1;display:flex;gap:12px;align-items:center;">
+              <button type="submit" class="btn-primary">Save Contact Details</button>
+              <button type="button" class="btn-gold" onclick="switchSection('id-card')">Upload / Crop Photo in ID Card</button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- 3. UPCOMING PROGRAMS -->
+      <section id="sec-programs" class="portal-sec" style="display:none;">
+        <h2 style="margin:0 0 14px;">Upcoming Programs</h2>
+        <div id="portal-programs-list" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:16px;"></div>
+      </section>
+
+      <!-- 4. MY REGISTRATIONS -->
+      <section id="sec-registrations" class="portal-sec" style="display:none;">
+        <h2 style="margin:0 0 14px;">My Registrations</h2>
+        <div id="my-registrations-list" style="display:grid;gap:14px;"></div>
+      </section>
+
+      <!-- 5. VIRTUAL ID CARD (3D FLIP + CROP/ZOOM + QR + CR80 PDF) -->
+      <section id="sec-id-card" class="portal-sec" style="display:none;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;align-items:start;">
+          <div class="card">
+            <h2 style="margin:0 0 8px;">Virtual Membership ID Card</h2>
+            <p style="margin:0 0 14px;font-size:13px;color:var(--muted);">Click the card or flip button to inspect Front &amp; Back (CR80: 85.60 × 53.98 mm).</p>
+            <div class="card-scene">
+              <div id="id-card-3d" class="card-3d" onclick="toggleCardFlip()">
+                <div class="card-face card-front">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <div style="display:flex;align-items:center;gap:8px;">
+                      <img src="../logo.PNG" alt="Logo" style="width:32px;height:32px;object-fit:contain;" />
+                      <div>
+                        <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mustard);font-weight:700;">Official Scout ID</div>
+                        <div style="font-size:13px;font-weight:700;">Samatat Open Scout Group</div>
+                      </div>
+                    </div>
+                    <span id="id-status-pill" class="badge badge-pending">Pending</span>
+                  </div>
+                  <div style="display:flex;gap:14px;align-items:center;">
+                    <div style="width:74px;height:86px;border-radius:12px;overflow:hidden;border:2px solid var(--mustard);background:#093529;flex-shrink:0;">
+                      <canvas id="id-photo-canvas" width="222" height="258" style="width:100%;height:100%;display:block;"></canvas>
+                    </div>
+                    <div style="font-size:12px;line-height:1.45;">
+                      <div id="id-name" style="font-size:16px;font-weight:700;">Member Name</div>
+                      <div>ID: <strong id="id-number">PENDING</strong></div>
+                      <div>Designation: <strong id="id-designation">Member</strong></div>
+                      <div>Unit: <span id="id-unit">—</span></div>
+                      <div>DOB: <span id="id-dob">—</span> • Blood: <span id="id-blood">—</span></div>
+                      <div>Valid Thru: <span id="id-validity">—</span></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="card-face card-back">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;">
+                    <div style="font-size:11.5px;line-height:1.45;">
+                      <div style="font-weight:700;font-size:13px;">Samatat Open Scout Group</div>
+                      <div class="font-bn" style="color:var(--muted);">সমতট মুক্ত স্কাউট গ্রুপ</div>
+                      <div style="margin-top:4px;" id="id-back-address"></div>
+                      <div id="id-back-contact"></div>
+                      <div style="margin-top:4px;font-style:italic;" id="id-back-emergency"></div>
+                    </div>
+                    <canvas id="id-qr-canvas" width="88" height="88" style="border-radius:8px;background:#fff;padding:4px;"></canvas>
+                  </div>
+                  <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:6px;">
+                    <span id="id-back-motto">Shaped by Legacy, Defined by Skill.</span>
+                    <span>QR Verification</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;justify-content:center;">
+              <button type="button" class="btn-primary" onclick="toggleCardFlip()">Flip Front / Back</button>
+              <button type="button" id="download-pdf-btn" class="btn-gold">Download ID Card (CR80 PDF)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 8px;">Photo Upload &amp; Cropper</h3>
+            <p style="margin:0 0 12px;font-size:13px;color:var(--muted);">Upload JPG, JPEG, PNG, or WebP. Administrators review photos before official issuance.</p>
+            <input id="photo-file-input" type="file" accept="image/jpeg,image/png,image/webp" style="margin-bottom:12px;" />
+            <div style="display:grid;gap:10px;margin-bottom:12px;">
+              <label style="font-size:12.5px;">Zoom <input id="crop-zoom" type="range" min="1" max="2.5" step="0.05" value="1" /></label>
+              <label style="font-size:12.5px;">Horizontal Position <input id="crop-x" type="range" min="-60" max="60" value="0" /></label>
+              <label style="font-size:12.5px;">Vertical Position <input id="crop-y" type="range" min="-60" max="60" value="0" /></label>
+            </div>
+            <button type="button" id="upload-photo-btn" class="btn-coral">Submit Photo for Admin Review</button>
+            <div id="photo-review-status" style="margin-top:10px;font-size:12.5px;color:var(--muted);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. ACCOUNT SETTINGS -->
+      <section id="sec-settings" class="portal-sec" style="display:none;">
+        <div class="card" style="max-width:560px;">
+          <h2 style="margin:0 0 12px;">Account Settings</h2>
+          <form id="password-form" style="display:grid;gap:12px;">
+            <label>New Password (min 8 chars)<input type="password" name="new_password" minlength="8" required style="width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);" /></label>
+            <button type="submit" class="btn-primary">Update Password</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 7. ADMINISTRATOR DASHBOARD -->
+      <section id="sec-admin" class="portal-sec" style="display:none;gap:18px;">
+        <div class="card">
+          <h2 style="margin:0 0 10px;">Administrator — Member Approvals &amp; ID Issuance</h2>
+          <div id="admin-members-table" style="overflow-x:auto;font-size:13px;">Loading...</div>
+        </div>
+        <div class="card">
+          <h2 style="margin:0 0 10px;">Administrator — Create Program / Event</h2>
+          <form id="admin-event-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+            <input name="title" placeholder="Event Title" required style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="title_bn" placeholder="বাংলা শিরোনাম" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="event_date" type="date" required style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="event_time" placeholder="09:00 AM – 04:00 PM" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="location" placeholder="Location" required style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="capacity" type="number" min="1" placeholder="Capacity (e.g. 100)" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <input name="deadline" type="datetime-local" style="padding:10px;border-radius:10px;border:1px solid var(--border);" />
+            <button type="submit" class="btn-primary">Publish Event</button>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/portal.js"></script>
+</body>
+</html>

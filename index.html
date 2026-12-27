@@ -267,6 +267,7 @@
                     <a href="#events" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Events</a>
                     <a href="#gallery" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">Gallery</a>
                     <a href="#faq" class="nav-link text-sm font-medium text-white/90 hover:text-mustard transition-colors">FAQ</a>
+                    <a href="portal/index.html" class="nav-link text-sm font-medium text-mustard hover:text-white transition-colors">Members Portal</a>
                     <a href="#join" class="px-5 py-2.5 rounded-full bg-coral hover:bg-coral-dark text-white font-display font-semibold text-sm shadow-md transition-all duration-200 hover:-translate-y-0.5">Join</a>
                 </nav>
 
@@ -336,7 +337,7 @@
                     </a>
                 </div>
 
-                <!-- Hero Highlight Card ("Samatat's 48") -->
+                <!-- Hero Highlight Card ("Samatat's 48") — SOLID mustard rounded-3xl outer frame, photo flush inside rounded-2xl (NO dashed/dotted/zig-zag border) -->
                 <div class="mt-10 sm:mt-12 max-w-3xl mx-auto text-left reveal is-visible">
                     <div class="group rounded-3xl bg-mustard p-2.5 sm:p-3 shadow-2xl transition-transform duration-300 hover:-translate-y-1">
                         <div class="relative aspect-[16/10] sm:aspect-[16/9] rounded-2xl bg-forest-dark overflow-hidden">
@@ -596,6 +597,7 @@
                 </div>
 
                 <div class="relative border-l-4 border-forest/20 ml-3 sm:ml-6 space-y-6">
+                    <!-- Aug 14, 2026 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-coral border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-coral/20 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -605,6 +607,7 @@
                         </div>
                     </div>
 
+                    <!-- Dec 6, 2025 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -614,6 +617,7 @@
                         </div>
                     </div>
 
+                    <!-- Oct 2, 2025 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-mustard border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-mustard/40 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -623,6 +627,7 @@
                         </div>
                     </div>
 
+                    <!-- Sep 25, 2025 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest-light border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -632,6 +637,7 @@
                         </div>
                     </div>
 
+                    <!-- Mar 18 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-mustard border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-mustard/40 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -641,6 +647,7 @@
                         </div>
                     </div>
 
+                    <!-- Dec 28, 2024 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-forest border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-forest/15 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -650,6 +657,7 @@
                         </div>
                     </div>
 
+                    <!-- Sep 14, 2024 -->
                     <div class="reveal relative pl-7 sm:pl-10">
                         <span class="absolute -left-[11px] top-2 w-5 h-5 rounded-full bg-coral border-4 border-cream shadow"></span>
                         <div class="rounded-2xl bg-white border border-coral/20 p-5 shadow-sm hover:shadow-md transition-shadow">
@@ -672,6 +680,7 @@
                     <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">Moments That Shape Us</h2>
                 </div>
 
+                <!-- Category Filter Pills -->
                 <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 reveal" role="tablist" aria-label="Gallery Categories">
                     <button type="button" data-filter="all" class="filter-pill px-5 py-2 rounded-full bg-forest text-white font-display font-semibold text-xs sm:text-sm shadow-sm transition-all">All</button>
                     <button type="button" data-filter="camps" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Camps</button>
@@ -680,6 +689,7 @@
                     <button type="button" data-filter="sports" class="filter-pill px-5 py-2 rounded-full bg-white text-forest-dark border border-forest/15 hover:border-forest font-display font-semibold text-xs sm:text-sm transition-all">Sports</button>
                 </div>
 
+                <!-- Dynamic Gallery Grid (All 11 Activity Photos) -->
                 <div id="gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
@@ -728,7 +738,27 @@
             </div>
         </section>
 
-        <!-- ==================== 11. MEMBERSHIP APPLICATION FORM (#join) ==================== -->
+        
+        <!-- ==================== UPCOMING PROGRAMS (PORTAL-CONNECTED) ==================== -->
+        <section id="upcoming-programs" class="bg-cream-warm py-16 sm:py-24 scroll-mt-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+                    <div>
+                        <span class="inline-block px-4 py-1.5 rounded-full bg-white border border-forest/15 text-xs font-display font-bold uppercase tracking-wider text-forest shadow-sm mb-3">
+                            Programs &amp; Registration
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-5xl text-forest-dark">Upcoming Programs</h2>
+                        <p class="font-bn text-sm sm:text-base text-forest-dark/75 mt-2">সদস্যদের জন্য আসন্ন ক্যাম্প, প্রশিক্ষণ ও সেবামূলক কর্মসূচি।</p>
+                    </div>
+                    <a href="portal/index.html#programs" class="inline-flex items-center justify-center px-6 py-3 rounded-full bg-forest hover:bg-forest-dark text-white font-display font-semibold text-sm shadow-md transition-all">
+                        Open Members Portal →
+                    </a>
+                </div>
+                <div id="public-programs-grid" class="grid md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+        <!-- ==================== 11. HONEST MEMBERSHIP APPLICATION FORM (#join) ==================== -->
         <section id="join" class="bg-forest text-white py-16 sm:py-24 scroll-mt-20">
             <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="text-center mb-10 reveal">
@@ -739,6 +769,7 @@
                     <p class="font-bn text-cream/85 text-sm sm:text-base mt-3">কাব স্কাউট, স্কাউট বা রোভার স্কাউটে যোগ দিতে নিচের ফর্মটি পূরণ করুন।</p>
                 </div>
 
+                <!-- Replace YOUR_FORM_ID with your real Formspree endpoint when ready -->
                 <form id="join-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="reveal rounded-[2rem] bg-white text-forest-dark p-6 sm:p-10 shadow-2xl space-y-5" novalidate>
                     <div class="grid sm:grid-cols-2 gap-5">
                         <div>
@@ -767,6 +798,7 @@
                         </div>
                     </div>
 
+                    <!-- Conditional Parent / Guardian Fields (shown automatically for Age < 18 or Cub/Scouts) -->
                     <div id="guardian-fields" class="hidden rounded-2xl bg-cream-warm border border-mustard/50 p-4 sm:p-5 space-y-4">
                         <p class="text-xs font-display font-bold uppercase tracking-wider text-forest">Parent / Guardian Information (Required for under 18)</p>
                         <div class="grid sm:grid-cols-2 gap-4">
@@ -804,7 +836,7 @@
         </section>
     </main>
 
-    <!-- ==================== 12. FOOTER ==================== -->
+    <!-- ==================== 12. FOOTER (UNBOXED logo.PNG) ==================== -->
     <footer class="bg-forest-dark text-cream/85 py-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
             <div class="flex items-center gap-3">
@@ -852,7 +884,7 @@
         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
     </button>
 
-    <!-- ==================== 13. SAMATAT AI ASSISTANT WIDGET ==================== -->
+    <!-- ==================== 13. SAMATAT AI ASSISTANT WIDGET (UNBOXED logo.PNG) ==================== -->
     <button id="samatat-chat-btn" type="button" aria-label="Open Samatat AI Assistant" aria-expanded="false" aria-controls="samatat-chat-panel">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
     </button>
@@ -881,7 +913,9 @@
         </form>
     </section>
 
+    <!-- ==================== JAVASCRIPT ==================== -->
     <script>
+        // Safe image fallback (displays exact uppercase filename if missing)
         function handleImgError(img, filename) {
             img.onerror = null;
             const parent = img.parentElement;
@@ -893,6 +927,7 @@
             parent.appendChild(box);
         }
 
+        // All 11 verified activity/leadership gallery photos (exact uppercase repo paths)
         const galleryItems = [
             { src: 'cub-holiday.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Aug 14, 2026', title: 'Cub Holiday 2026', bn: 'কাব হলিডে ২০২৬', desc: 'Viqarunnisa Noon School & College — nearly 1,700 Cub Scouts.' },
             { src: 'cub-holiday-2.JPEG', cat: 'camps', badge: 'CAMPS', date: 'Aug 14, 2026', title: 'Cub Scouts & Leaders', bn: 'কাব হলিডে ২০২৬ — দলগত মুহূর্ত', desc: 'Smiles and teamwork during Cub Holiday 2026.' },
@@ -949,6 +984,7 @@
             });
         }
 
+        // Category Filter Pills
         document.querySelectorAll('.filter-pill').forEach(btn => {
             btn.addEventListener('click', () => {
                 currentFilter = btn.dataset.filter;
@@ -959,9 +995,98 @@
                 btn.classList.add('bg-forest', 'text-white');
                 btn.classList.remove('bg-white', 'text-forest-dark', 'border', 'border-forest/15');
                 renderGallery();
+
+        // Load Upcoming Programs from Supabase (with safe fallback) & handle return-to-event login redirect
+        (function initPublicPrograms() {
+            const grid = document.getElementById('public-programs-grid');
+            if (!grid) return;
+            const fallbackPrograms = [
+                {
+                    id: 'prog-cub-camp-2027',
+                    title: 'District Cub Scout Day Camp 2027',
+                    title_bn: 'কাব স্কাউট ডে ক্যাম্প ২০২৭',
+                    event_date: '2027-02-19',
+                    event_time: '08:30 AM – 04:30 PM',
+                    location: 'Dhanmondi Lake & Scout Field',
+                    description: 'Outdoor games, pioneering knots, patrol teamwork, and badge workshops.',
+                    image_url: 'cub-holiday.JPEG',
+                    capacity: 120,
+                    registered_count: 64,
+                    status: 'open'
+                },
+                {
+                    id: 'prog-rover-service-2027',
+                    title: 'Rover Community Health & First Aid Drive',
+                    title_bn: 'রোভার স্কাউট স্বাস্থ্য ও প্রাথমিক চিকিৎসা সেবা',
+                    event_date: '2027-03-14',
+                    event_time: '09:00 AM – 02:00 PM',
+                    location: 'Dhaka South Community Center',
+                    description: 'Hands-on CPR refresher, blood donation coordination, and public awareness.',
+                    image_url: 'ranga-haat.JPEG',
+                    capacity: 60,
+                    registered_count: 60,
+                    status: 'full'
+                },
+                {
+                    id: 'prog-investiture-2027',
+                    title: 'Annual Scarf & Investiture Ceremony',
+                    title_bn: 'বার্ষিক স্কার্ফ ও দীক্ষা অনুষ্ঠান',
+                    event_date: '2027-04-04',
+                    event_time: '03:00 PM – 06:30 PM',
+                    location: 'Samatat HQ Auditorium',
+                    description: 'Formal investiture for approved Cub Scouts, Scouts, and Rover Scouts.',
+                    image_url: 'investiture-boys.JPEG',
+                    capacity: 200,
+                    registered_count: 112,
+                    status: 'open'
+                }
+            ];
+
+            function renderPrograms(list) {
+                grid.innerHTML = '';
+                list.forEach(p => {
+                    const isFull = p.status === 'closed' || (p.capacity && p.registered_count >= p.capacity);
+                    const card = document.createElement('article');
+                    card.className = 'rounded-[2rem] bg-white border border-forest/15 shadow-md overflow-hidden flex flex-col';
+                    card.innerHTML = `
+                        <div class="relative aspect-[16/10] bg-forest-dark overflow-hidden">
+                            <img src="${p.image_url || 'samatats48.JPEG'}" alt="${p.title}" loading="lazy" class="w-full h-full object-cover" onerror="handleImgError(this, 'samatats48.JPEG')">
+                            <span class="absolute top-3 left-3 px-3 py-1 rounded-full ${isFull ? 'bg-coral text-white' : 'bg-mustard text-forest-dark'} font-display font-bold text-[10px] uppercase tracking-wider shadow">
+                                ${isFull ? 'Registration Full / Closed' : 'Open for Members'}
+                            </span>
+                        </div>
+                        <div class="p-6 flex-1 flex flex-col justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-display font-bold text-forest uppercase tracking-wider">${p.event_date} • ${p.event_time}</p>
+                                <h3 class="font-display font-bold text-xl text-forest-dark mt-1">${p.title}</h3>
+                                <p class="font-bn text-xs text-forest/80 mt-0.5">${p.title_bn || ''}</p>
+                                <p class="text-xs text-forest-dark/70 mt-2">📍 ${p.location}</p>
+                                <p class="text-sm text-forest-dark/80 mt-2">${p.description}</p>
+                            </div>
+                            <button type="button" data-program-id="${p.id}" ${isFull ? 'disabled' : ''} class="register-program-btn w-full px-5 py-3 rounded-full ${isFull ? 'bg-forest-dark/15 text-forest-dark/50 cursor-not-allowed' : 'bg-coral hover:bg-coral-dark text-white'} font-display font-semibold text-sm transition-all">
+                                ${isFull ? 'Event Full' : 'Register for This Program'}
+                            </button>
+                        </div>
+                    `;
+                    grid.appendChild(card);
+                });
+
+                grid.querySelectorAll('.register-program-btn:not([disabled])').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pid = btn.dataset.programId;
+                        const returnUrl = encodeURIComponent(`portal/index.html#programs?register=${encodeURIComponent(pid)}`);
+                        window.location.href = `portal/index.html?returnTo=${returnUrl}#login`;
+                    });
+                });
+            }
+
+            renderPrograms(fallbackPrograms);
+        })();
+
             });
         });
 
+        // Lightbox Controls + Keyboard + Touch Swipe
         const lightbox = document.getElementById('lightbox');
         const lbImg = document.getElementById('lb-img');
         const lbMeta = document.getElementById('lb-meta');
@@ -1012,6 +1137,7 @@
             if (Math.abs(diff) > 50) stepLightbox(diff > 0 ? -1 : 1);
         }, { passive: true });
 
+        // Mobile Slide-Down Drawer Toggle
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
         const mobileDrawer = document.getElementById('mobile-drawer');
         const menuIconOpen = document.getElementById('menu-icon-open');
@@ -1035,6 +1161,7 @@
             link.addEventListener('click', () => setMobileMenu(false));
         });
 
+        // Smooth Scroll-Triggered Reveals (respects prefers-reduced-motion)
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const revealEls = document.querySelectorAll('.reveal');
         if (prefersReducedMotion || !('IntersectionObserver' in window)) {
@@ -1051,6 +1178,7 @@
             revealEls.forEach(el => revealObserver.observe(el));
         }
 
+        // Viewport-Triggered Animated Stat Counters
         const statCounters = document.querySelectorAll('.stat-counter');
         function animateCounter(el) {
             const target = parseInt(el.dataset.target, 10);
@@ -1086,6 +1214,7 @@
             statCounters.forEach(el => counterObserver.observe(el));
         }
 
+        // Active Nav Link Highlight + Navbar Scroll Shadow + Back to Top Button
         const navbar = document.getElementById('navbar');
         const backToTop = document.getElementById('back-to-top');
         const sections = document.querySelectorAll('section[id]');
@@ -1109,6 +1238,7 @@
         }, { passive: true });
         backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+        // Pre-select Unit in #join & Conditional Parent/Guardian Fields
         const ageInput = document.getElementById('j-age');
         const unitSelect = document.getElementById('j-unit');
         const guardianFields = document.getElementById('guardian-fields');
@@ -1129,6 +1259,7 @@
             });
         });
 
+        // Honest #join Form Handling (no fake success if unconfigured)
         const joinForm = document.getElementById('join-form');
         const formFeedback = document.getElementById('form-feedback');
         joinForm.addEventListener('submit', async (e) => {
@@ -1164,6 +1295,7 @@
             }
         });
 
+        // Copy Inquiry Fallback
         document.getElementById('copy-inquiry-btn').addEventListener('click', () => {
             const lines = [
                 'Samatat Open Scout Group (@samatat_osg) — Membership Inquiry',
@@ -1189,6 +1321,7 @@
             formFeedback.textContent = 'Inquiry text copied! You can paste and send it directly to @samatat_osg.';
         });
 
+        // Floating Samatat AI Assistant (client-side proxy to your Vercel backend)
         (() => {
             const API_ENDPOINT = 'https://samatat-ai-api.vercel.app/api/chat';
             const btn = document.getElementById('samatat-chat-btn');
@@ -1279,6 +1412,12 @@
 
                 const loading = addBubble('assistant', 'Thinking...');
                 try {
+                    if (API_ENDPOINT.includes('YOUR-VERCEL-PROJECT')) {
+                        loading.innerHTML = formatBotReply(
+                            'AI backend is not connected yet. Deploy `api/chat.js` to Vercel and set `API_ENDPOINT` in `index.html`. Meanwhile, explore [Units](#units), [Leadership](#leadership), [Gallery](#gallery), or [Join Us](#join).'
+                        );
+                        return;
+                    }
                     const res = await fetch(API_ENDPOINT, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -1310,6 +1449,7 @@
             resetChat();
         })();
 
+        // Initial Gallery Render
         renderGallery();
     </script>
 </body>

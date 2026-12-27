@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Membership Verification — Samatat Open Scout Group</title>
+  <link rel="stylesheet" href="portal/assets/portal.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body style="display:flex;align-items:center;justify-content:center;min-height:100dvh;padding:16px;">
+  <div class="card" style="max-width:440px;width:100%;text-align:center;">
+    <img src="logo.PNG" alt="Samatat Logo" style="width:56px;height:56px;object-fit:contain;margin:0 auto 10px;" />
+    <h1 style="margin:0;font-size:20px;">Official Membership Verification</h1>
+    <p style="font-size:13px;color:var(--muted);">Samatat Open Scout Group (@samatat_osg)</p>
+    <div id="verify-result" style="margin-top:16px;font-size:14px;">Checking verification token...</div>
+  </div>
+  <script src="portal/assets/config.js"></script>
+  <script>
+    (async () => {
+      const el = document.getElementById('verify-result');
+      const token = new URLSearchParams(location.search).get('token');
+      const cfg = window.SAMATAT_CONFIG;
+      if (!token) { el.textContent = 'Missing verification token.'; return; }
+      if (!cfg || cfg.SUPABASE_URL.includes('YOUR-PROJECT-REF')) {
+        el.textContent = 'Verification service awaiting Supabase configuration.';
+        return;
+      }
+      const sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+      const { data, error } = await sb.rpc('verify_membership_token', { p_token: token });
+      if (error || !data || !data.length) {
+        el.innerHTML = '<span class="badge badge-revoked">Invalid or Revoked Card</span>';
+        return;
+      }
+      const row = data[0];
+      el.innerHTML = `
+        <div style="text-align:left;display:grid;gap:8px;background:var(--cream-warm);padding:14px;border-radius:14px;">
+          <div><strong>Name:</strong> ${row.full_name}</div>
+          <div><strong>Membership ID:</strong> ${row.membership_id}</div>
+          <div><strong>Unit:</strong> ${row.unit}</div>
+          <div><strong>Status:</strong> <span class="badge badge-${row.status}">${row.status.toUpperCase()}</span></div>
+          <div><strong>Valid Until:</strong> ${row.valid_until || '—'}</div>
+        </div>
+      `;
+    })();
+  </script>
+</body>
+</html>
